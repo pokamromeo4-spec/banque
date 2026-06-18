@@ -2,6 +2,37 @@
 
 Une API REST complète pour la gestion de comptes bancaires avec toutes les opérations financières essentielles et les transferts inter-services.
 
+## Node.js
+
+Le projet est désormais entièrement en Node.js avec un backend Express. Le serveur gère tous les endpoints REST et expose `/api.php` afin de conserver la compatibilité avec la documentation existante.
+
+### Installation
+
+```bash
+npm install
+```
+
+### Démarrage
+
+```bash
+npm start
+```
+
+Le serveur écoute par défaut sur `http://localhost:3000`.
+
+### Tests
+
+```bash
+npm test
+```
+
+### Docker
+
+```bash
+docker build -t banque-node .
+docker run -p 3000:3000 banque-node
+```
+
 ## 🚀 Fonctionnalités
 
 ### ✅ Gestion des comptes
@@ -306,7 +337,7 @@ Réponse:
 
 ## 🏗️ Architecture
 
-- **Backend** : PHP pur (sans framework)
+- **Backend** : Node.js + Express
 - **Stockage** : Fichiers JSON (`comptes.json`, `transactions.json`)
 - **API** : RESTful avec méthodes HTTP appropriées
 - **Documentation** : Swagger/OpenAPI 3.0
@@ -328,7 +359,8 @@ L'API est déployée sur **Render** avec Docker :
 
 ## 🛠️ Technologies
 
-- **PHP 8.2**
+- **Node.js 18+**
+- **Express**
 - **Docker**
 - **Swagger UI**
 - **Render** (hébergement)

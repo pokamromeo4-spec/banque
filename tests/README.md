@@ -1,41 +1,77 @@
 # Suite de Tests Automatisés - Banque API
 
-Documentation complète du système de tests automatisés pour l'API Banque.
+Documentation de la suite de tests Node.js pour l'API Banque.
 
 ## Vue d'ensemble
 
-Le système de tests automatisés offre:
-- Tests complets de tous les endpoints API
-- Validation des données entrantes et sortantes
-- Gestion des erreurs et codes HTTP
-- Rapports HTML, JSON et JUnit XML
-- Intégration CI/CD
+Cette suite de tests exécute tous les scénarios principaux de l'API Banque, y compris:
+- Création de compte
+- Dépôts et retraits
+- Virements inter-comptes
+- Transferts vers OM/MOMO/UBA
+- Réceptions de service
+- Consultation des transactions
 
 ## Démarrage rapide
 
 ### Prérequis
-- PHP 7.0+
-- Serveur web (WAMP, LAMP, Nginx)
-- cURL activé en PHP
-- API Banque accessible sur `http://localhost/banque/api.php`
+- Node.js 18+ installé
+- Projet initialisé avec `npm install`
+- Serveur Node.js démarré avec `npm start`
 
 ### Exécuter les tests
 
 ```bash
-cd c:\wamp64\www\banque\tests
-php run-tests.php
+npm test
 ```
 
 ## Structure des fichiers
 
 ```
 tests/
-├── config.php           # Configuration des tests
-├── TestRunner.php       # Classe principale de tests
-├── run-tests.php        # Script d'exécution
-├── .git-hooks-pre-commit.sh  # Hook Git (pré-commit)
-└── README.md            # Cette documentation
+├── api.test.js         # Suite de tests Node.js
+└── README.md           # Documentation des tests
 ```
+
+## Tests inclus
+
+- Création de comptes
+- Dépôts valides
+- Retraits valides
+- Virements inter-comptes
+- Transferts service (OM/MOMO/UBA)
+- Réceptions service
+- Vérification de l'historique des transactions
+- Mise à jour de compte
+- Suppression de compte
+
+## Configuration
+
+Aucune configuration supplémentaire n'est nécessaire par défaut. Le test utilise:
+
+```js
+const baseUrl = process.env.BASE_URL || 'http://localhost:3000/api.php';
+```
+
+Pour changer l'URL de l'API, définissez la variable d'environnement `BASE_URL` avant `npm test`.
+
+## Exécution
+
+1. Démarrer le serveur:
+
+```bash
+npm start
+```
+
+2. Lancer les tests dans un autre terminal:
+
+```bash
+npm test
+```
+
+## Objectif
+
+Fournir une validation rapide et fiable du backend Node.js en simulant les principaux flux métiers de l'API Banque.
 
 ## Configuration
 

@@ -1,14 +1,13 @@
-# Utilise l'image PHP officielle avec Apache
-FROM php:8.2-apache
+# Utilise l'image Node.js officielle
+FROM node:20-alpine
 
-# Copie les fichiers du projet dans le répertoire web d'Apache
-COPY . /var/www/html/
+WORKDIR /usr/src/app
 
-# Donne les permissions appropriées
-RUN chown -R www-data:www-data /var/www/html/
+COPY package.json package-lock.json* ./
+COPY . ./
 
-# Expose le port 80
-EXPOSE 80
+RUN npm install --production
 
-# Démarre Apache en foreground
-CMD ["apache2-foreground"]
+EXPOSE 3000
+
+CMD ["npm", "start"]
